@@ -12,7 +12,7 @@ export {
 } from 'expo-router';
 
 export const unstable_settings = {
-   anchor: '(tabs)',
+   anchor: '(auth)',
 };
 
 SplashScreen.preventAutoHideAsync();
@@ -49,7 +49,7 @@ function RootLayoutNav() {
         headerShown: false
        }}
      >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
           </Stack>
           </SafeAreaView>
   );
