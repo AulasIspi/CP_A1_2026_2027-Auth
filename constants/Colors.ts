@@ -1,7 +1,7 @@
 
 export const palete = {
     primary : '#ffff',
-    secondary : '#B3B3B5',
+    secondary : '#696971',
     dark : '#000000',
     background : '#F3F3F7',
     pink : '#E52851',

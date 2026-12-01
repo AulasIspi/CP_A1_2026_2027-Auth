@@ -6,9 +6,9 @@ export default function Home(){
 
     return (
         <View
-         style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}
+         className="flex-1 items-center justify-center"
         >
-            <Text className="text-2xl" >Home</Text>
+            <Text className="text-2xl font-bold text-red-500" >Home</Text>
         </View>
     );
 }

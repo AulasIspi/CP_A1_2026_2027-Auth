@@ -1,8 +1,8 @@
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { StatusBar } from 'react-native';
 import 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import "../global.css";
@@ -43,7 +43,7 @@ function RootLayoutNav() {
 
   return (
     <SafeAreaView style={{flex: 1}}>
-      <StatusBar barStyle='dark-content' />
+      <StatusBar style='dark' />
      <Stack
        screenOptions={{
         headerShown: false
