@@ -8,6 +8,7 @@
         "@react-native-vector-icons/ant-design": "^14.0.0",
         "@react-native-vector-icons/feather": "^14.0.0",
         "@react-native-vector-icons/fontawesome6": "^14.0.0",
+        "@react-native-vector-icons/ionicons": "^14.0.0",
         "@react-native-vector-icons/material-icons": "^14.0.0",
         "expo": "~58.0.25",
         "expo-constants": "~58.0.16",
@@ -344,6 +345,8 @@
     "@react-native-vector-icons/feather": ["@react-native-vector-icons/feather@14.0.0", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.0" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-Du0m+U5oKye8MJylwZjc/3ojIGglE7E6QB6TAbxHNRoFQnEnscHISTan0cEUdUBJrWDmZu6yl0eEn0/wktN7dA=="],
 
     "@react-native-vector-icons/fontawesome6": ["@react-native-vector-icons/fontawesome6@14.0.0", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.0" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-dR9DVmHWlhMArtf/zN9KNpvnPSZ+7nBNYkgIiagjK+7Cy+qoGAE1+O/Dyougz3J86Gb08KwGZsSphmNZvs21Sg=="],
+
+    "@react-native-vector-icons/ionicons": ["@react-native-vector-icons/ionicons@14.0.0", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.0" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-cSi8RZTaPGX6ZUoSCVPd2nseH09Zyh1v9P2tRpy0JHQacVQdYs/5YD9U2JQBvLrzK98QV6cJI/tZoIjBbtmTmw=="],
 
     "@react-native-vector-icons/material-icons": ["@react-native-vector-icons/material-icons@14.0.0", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.0" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-YYCZOIoD4w/2osk5Oucr2/Si47hqyu5z5uM1wtCKQ6UtqCyVqOSEnmtZ7O4mG5wI/425zpISz8dczLEnMtfzMQ=="],
 
