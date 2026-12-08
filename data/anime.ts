@@ -1,4 +1,5 @@
-export type ListStatus = 'Assistindo' | 'Quero assistir';
+export type MediaType = 'Anime' | 'Filme';
+export type ListStatus = 'Quero assistir';
 
 export type Anime = {
   id: string;
@@ -6,102 +7,71 @@ export type Anime = {
   image: string;
   rating: string;
   year: number;
-  episodes: number;
-  genres: string[];
+  mediaType: MediaType;
+  genre: string;
   synopsis: string;
   status: ListStatus;
+  detail: string;
+};
+
+export const featuredAnime: Anime = {
+  id: 'alem-das-nuvens',
+  title: 'Além das nuvens',
+  image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1000&q=85',
+  rating: '9.4',
+  year: 2026,
+  mediaType: 'Anime',
+  genre: 'Fantasia',
+  synopsis: 'Uma aventura para descobrir o que existe além do horizonte.',
+  status: 'Quero assistir',
+  detail: '12 episódios',
 };
 
 export const animeCatalog: Anime[] = [
+  featuredAnime,
   {
-    id: 'frieren',
-    title: 'Frieren: Beyond Journey’s End',
-    image: 'https://cdn.myanimelist.net/images/anime/1015/138006.jpg',
-    rating: '9.4',
-    year: 2023,
-    episodes: 28,
-    genres: ['Aventura', 'Fantasia'],
-    synopsis: 'Uma maga elfa parte em uma jornada para entender melhor os humanos.',
-    status: 'Assistindo',
-  },
-  {
-    id: 'jujutsu-kaisen',
-    title: 'Jujutsu Kaisen',
-    image: 'https://cdn.myanimelist.net/images/anime/1171/109222.jpg',
-    rating: '8.6',
-    year: 2020,
-    episodes: 24,
-    genres: ['Ação', 'Fantasia'],
-    synopsis: 'Yuji entra no mundo das maldições para proteger quem ama.',
-    status: 'Assistindo',
-  },
-  {
-    id: 'demon-slayer',
-    title: 'Demon Slayer',
-    image: 'https://cdn.myanimelist.net/images/anime/1286/99889.jpg',
-    rating: '8.5',
-    year: 2019,
-    episodes: 26,
-    genres: ['Ação', 'Aventura'],
-    synopsis: 'Tanjiro busca uma cura para a irmã após uma tragédia.',
-    status: 'Quero assistir',
-  },
-  {
-    id: 'attack-on-titan',
-    title: 'Attack on Titan',
+    id: 'ronin-aurora',
+    title: 'Ronin: aurora',
     image: 'https://cdn.myanimelist.net/images/anime/10/47347.jpg',
-    rating: '9.1',
-    year: 2013,
-    episodes: 25,
-    genres: ['Ação', 'Drama'],
-    synopsis: 'A humanidade luta para sobreviver atrás de enormes muralhas.',
+    rating: '9.2',
+    year: 2026,
+    mediaType: 'Anime',
+    genre: 'Ação',
+    synopsis: 'Um guerreiro solitário parte em busca de um novo começo.',
     status: 'Quero assistir',
+    detail: '12 episódios',
   },
   {
-    id: 'one-piece',
-    title: 'One Piece',
-    image: 'https://cdn.myanimelist.net/images/anime/6/73245.jpg',
-    rating: '9.0',
-    year: 1999,
-    episodes: 1100,
-    genres: ['Aventura', 'Ação'],
-    synopsis: 'Luffy e sua tripulação navegam em busca do maior tesouro.',
-    status: 'Assistindo',
-  },
-  {
-    id: 'spy-family',
-    title: 'SPY x FAMILY',
-    image: 'https://cdn.myanimelist.net/images/anime/1441/122795.jpg',
-    rating: '8.4',
-    year: 2022,
-    episodes: 25,
-    genres: ['Comédia', 'Ação'],
-    synopsis: 'Uma família improvável esconde segredos para cumprir uma missão.',
+    id: 'orbita',
+    title: 'Órbita',
+    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=85',
+    rating: '8.8',
+    year: 2026,
+    mediaType: 'Filme',
+    genre: 'Ficção científica',
+    synopsis: 'Uma tripulação enfrenta o desconhecido nos limites do espaço.',
     status: 'Quero assistir',
+    detail: '2h 06min',
   },
   {
-    id: 'haikyu',
-    title: 'Haikyu!!',
-    image: 'https://cdn.myanimelist.net/images/anime/7/76014.jpg',
-    rating: '8.7',
-    year: 2014,
-    episodes: 25,
-    genres: ['Drama', 'Comédia'],
-    synopsis: 'Shoyo Hinata sonha em se tornar um grande jogador de vôlei.',
+    id: 'ultimo-verao',
+    title: 'O último verão',
+    image: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700&q=85',
+    rating: '8.6',
+    year: 2025,
+    mediaType: 'Filme',
+    genre: 'Romance',
+    synopsis: 'Uma história de encontros, despedidas e dias inesquecíveis.',
     status: 'Quero assistir',
-  },
-  {
-    id: 'chainsaw-man',
-    title: 'Chainsaw Man',
-    image: 'https://cdn.myanimelist.net/images/anime/1806/126216.jpg',
-    rating: '8.5',
-    year: 2022,
-    episodes: 12,
-    genres: ['Ação', 'Fantasia'],
-    synopsis: 'Denji caça demônios para tentar realizar seus sonhos simples.',
-    status: 'Assistindo',
+    detail: '1h 48min',
   },
 ];
 
-export const featuredAnime = animeCatalog[0];
-export const animeGenres = ['Todos', 'Ação', 'Aventura', 'Fantasia', 'Drama', 'Comédia'];
+export const myListAnime = animeCatalog;
+export const initialWatchlistIds = myListAnime.slice(1).map((anime) => anime.id);
+
+export const continueWatching = {
+  anime: featuredAnime,
+  episode: 'T1:E4 · O vento mudou',
+  progress: 0.62,
+};

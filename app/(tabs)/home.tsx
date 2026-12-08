@@ -4,7 +4,7 @@ import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { AnimeCard } from '@/components/anime/AnimeCard';
 import { ScreenHeader } from '@/components/anime/ScreenHeader';
 import { SectionTitle } from '@/components/anime/SectionTitle';
-import { animeCatalog, featuredAnime } from '@/data/anime';
+import { animeCatalog, continueWatching, featuredAnime } from '@/data/anime';
 import { useWatchlist } from '@/context/WatchlistContext';
 
 export default function Home() {
@@ -23,38 +23,49 @@ export default function Home() {
 
         <View className="h-[282px] overflow-hidden rounded-[20px]">
           <Image className="absolute h-full w-full" source={{ uri: featuredAnime.image }} />
-          <View className="flex-1 justify-between bg-[rgba(25,18,30,0.53)] p-[18px]">
-            <View className="self-start rounded-xl bg-yume-pink px-[11px] py-[7px]">
-              <Text className="font-inter text-[9px] font-bold tracking-[0.5px] text-white">DESTAQUE DA SEMANA</Text>
+          <View className="flex-1 justify-between bg-[rgba(25,18,30,0.38)] p-4">
+            <View className="flex-row items-center justify-between">
+              <View className="rounded-full bg-white px-2.5 py-1.5">
+                <Text className="font-inter text-[8px] font-bold tracking-[0.5px] text-yume-pink">ESCOLHA YUME</Text>
+              </View>
+              <Text className="font-inter text-[9px] font-semibold text-white">01 / 03</Text>
             </View>
             <View className="items-start">
-              <Text className="font-inter text-[9px] font-semibold tracking-[1px] text-[#F8DDE4]">UMA NOVA JORNADA COMEÇA</Text>
-              <Text className="mt-[7px] font-inter text-[22px] font-bold leading-[28px] text-white" numberOfLines={2}>
+              <Text className="font-inter text-[21px] font-bold leading-[26px] text-white" numberOfLines={1}>
                 {featuredAnime.title}
               </Text>
-              <Text className="mt-[6px] font-inter text-[11px] leading-4 text-[#F2EEF2]" numberOfLines={2}>
-                {featuredAnime.synopsis}
+              <Text className="mt-1 font-inter text-[10px] text-white">
+                {featuredAnime.year}  ·  {featuredAnime.mediaType}  ·  {featuredAnime.detail}
               </Text>
-              <Pressable
-                onPress={() => toggleSaved(featuredAnime.id)}
-                className="mt-[14px] flex-row items-center gap-[7px] rounded-full bg-white px-[14px] py-[9px]"
-              >
-                <Feather
-                  color="#E52851"
-                  name={savedIds.includes(featuredAnime.id) ? 'check' : 'plus'}
-                  size={17}
-                />
-                <Text className="font-inter text-[11px] font-semibold text-[#29252D]">
-                  {savedIds.includes(featuredAnime.id) ? 'Na minha lista' : 'Adicionar à lista'}
-                </Text>
-              </Pressable>
+              <View className="mt-3 flex-row items-center gap-2">
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => Alert.alert('Em breve', 'A reprodução estará disponível em breve.')}
+                  className="flex-row items-center gap-1.5 rounded-full bg-yume-pink px-3.5 py-2"
+                >
+                  <Feather color="#FFFFFF" name="play" size={12} />
+                  <Text className="font-inter text-[10px] font-semibold text-white">Assistir agora</Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Adicionar Além das nuvens à minha lista"
+                  onPress={() => toggleSaved(featuredAnime.id)}
+                  className="h-8 w-8 items-center justify-center rounded-full bg-white"
+                >
+                  <Feather
+                    color={savedIds.includes(featuredAnime.id) ? '#E52851' : '#28252D'}
+                    name={savedIds.includes(featuredAnime.id) ? 'check' : 'plus'}
+                    size={16}
+                  />
+                </Pressable>
+              </View>
             </View>
           </View>
         </View>
 
-        <SectionTitle onAction={() => router.push('/(tabs)/search')} title="Em alta" />
+        <SectionTitle onAction={() => router.push('/(tabs)/search')} title="Feitos para você" />
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          {animeCatalog.slice(0, 5).map((anime) => (
+          {animeCatalog.slice(1).map((anime) => (
             <AnimeCard
               anime={anime}
               key={anime.id}
@@ -64,16 +75,33 @@ export default function Home() {
           ))}
         </ScrollView>
 
-        <SectionTitle onAction={() => router.push('/(tabs)/mylist')} title="Escolhas para você" />
-        <View className="mt-0.5 flex-row items-center rounded-2xl bg-white p-[15px]">
-          <View className="h-[42px] w-[42px] items-center justify-center rounded-[13px] bg-[#FFF0F2]">
-            <Feather color="#E52851" name="heart" size={19} />
+        <SectionTitle title="Só mais um episódio" />
+        <View className="flex-row items-center rounded-2xl bg-white p-2.5">
+          <Image
+            accessibilityLabel={`${continueWatching.anime.title} capa`}
+            className="h-[50px] w-[48px] rounded-lg bg-[#E8E4EB]"
+            source={{ uri: continueWatching.anime.image }}
+          />
+          <View className="ml-2.5 flex-1">
+            <Text className="font-inter text-[11px] font-semibold text-yume-ink">
+              {continueWatching.anime.title}
+            </Text>
+            <Text className="mt-1 font-inter text-[9px] text-yume-muted">{continueWatching.episode}</Text>
+            <View className="mt-2 h-1 overflow-hidden rounded-full bg-[#ECEBF0]">
+              <View
+                className="h-full rounded-full bg-yume-pink"
+                style={{ width: `${continueWatching.progress * 100}%` }}
+              />
+            </View>
           </View>
-          <View className="flex-1 px-3">
-            <Text className="font-inter text-xs font-semibold text-[#28252D]">Histórias que vão ficar com você</Text>
-            <Text className="mt-[5px] font-inter text-[10px] text-yume-muted">Descubra sua próxima série favorita.</Text>
-          </View>
-          <Feather color="#A09EA8" name="chevron-right" size={19} />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Continuar episódio"
+            onPress={() => Alert.alert('Em breve', 'A reprodução estará disponível em breve.')}
+            className="ml-2 h-8 w-8 items-center justify-center rounded-full bg-[#FFF0F2]"
+          >
+            <Feather color="#E52851" name="play" size={13} />
+          </Pressable>
         </View>
       </View>
     </ScrollView>

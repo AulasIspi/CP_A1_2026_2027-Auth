@@ -2,6 +2,7 @@ import { palete } from "@/constants/colors";
 import { WatchlistProvider } from "@/context/WatchlistContext";
 import Feather from "@react-native-vector-icons/feather";
 import { Tabs } from "expo-router";
+import { View } from "react-native";
 
 export default function TabsLayout() {
   return (
@@ -28,21 +29,33 @@ export default function TabsLayout() {
           name="home"
           options={{
             tabBarLabel: 'Início',
-            tabBarIcon: ({ size, color }) => <Feather name="home" size={size} color={color} />,
+            tabBarIcon: ({ focused, color }) => (
+              <View className={`h-8 w-8 items-center justify-center rounded-full ${focused ? 'bg-[#FDDCD5]' : ''}`}>
+                <Feather name="home" size={17} color={color} />
+              </View>
+            ),
           }}
         />
         <Tabs.Screen
           name="search"
           options={{
             tabBarLabel: 'Explorar',
-            tabBarIcon: ({ size, color }) => <Feather name="search" size={size} color={color} />,
+            tabBarIcon: ({ focused, color }) => (
+              <View className={`h-8 w-8 items-center justify-center rounded-full ${focused ? 'bg-[#FDDCD5]' : ''}`}>
+                <Feather name="search" size={17} color={color} />
+              </View>
+            ),
           }}
         />
         <Tabs.Screen
           name="mylist"
           options={{
             tabBarLabel: 'Minha lista',
-            tabBarIcon: ({ size, color }) => <Feather name="bookmark" size={size} color={color} />,
+            tabBarIcon: ({ focused, color }) => (
+              <View className={`h-8 w-8 items-center justify-center rounded-full ${focused ? 'bg-[#FDDCD5]' : ''}`}>
+                <Feather name="bookmark" size={17} color={color} />
+              </View>
+            ),
           }}
         />
       </Tabs>

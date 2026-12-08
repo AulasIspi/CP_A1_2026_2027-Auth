@@ -1,4 +1,4 @@
-import { animeCatalog } from '@/data/anime';
+import { initialWatchlistIds } from '@/data/anime';
 import { createContext, PropsWithChildren, useContext, useMemo, useState } from 'react';
 
 type WatchlistContextValue = {
@@ -9,9 +9,7 @@ type WatchlistContextValue = {
 const WatchlistContext = createContext<WatchlistContextValue | null>(null);
 
 export function WatchlistProvider({ children }: PropsWithChildren) {
-  const [savedIds, setSavedIds] = useState(() =>
-    animeCatalog.filter((anime) => ['frieren', 'jujutsu-kaisen', 'demon-slayer'].includes(anime.id)).map((anime) => anime.id),
-  );
+  const [savedIds, setSavedIds] = useState(initialWatchlistIds);
 
   const value = useMemo(
     () => ({

@@ -2,14 +2,15 @@ import Feather from '@react-native-vector-icons/feather';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { AnimeCard } from '@/components/anime/AnimeCard';
-import { GenreChips } from '@/components/anime/GenreChips';
-import { ScreenHeader } from '@/components/anime/ScreenHeader';
-import { animeCatalog, animeGenres } from '@/data/anime';
+import { MediaFilterChips } from '@/components/anime/MediaFilterChips';
+import { animeCatalog } from '@/data/anime';
 import { useWatchlist } from '@/context/WatchlistContext';
+
+const mediaFilters = ['Tudo', 'Animes', 'Filmes'];
 
 export default function Search() {
   const [query, setQuery] = useState('');
-  const [selectedGenre, setSelectedGenre] = useState('Todos');
+  const [selectedFilter, setSelectedFilter] = useState('Tudo');
   const { savedIds, toggleSaved } = useWatchlist();
   const results = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -17,16 +18,26 @@ export default function Search() {
       const matchesQuery =
         !normalizedQuery ||
         anime.title.toLocaleLowerCase().includes(normalizedQuery) ||
-        anime.genres.some((genre) => genre.toLocaleLowerCase().includes(normalizedQuery));
-      const matchesGenre = selectedGenre === 'Todos' || anime.genres.includes(selectedGenre);
-      return matchesQuery && matchesGenre;
+        anime.genre.toLocaleLowerCase().includes(normalizedQuery);
+      const matchesFilter =
+        selectedFilter === 'Tudo' ||
+        (selectedFilter === 'Animes' && anime.mediaType === 'Anime') ||
+        (selectedFilter === 'Filmes' && anime.mediaType === 'Filme');
+      return matchesQuery && matchesFilter;
     });
-  }, [query, selectedGenre]);
+  }, [query, selectedFilter]);
 
   return (
     <ScrollView className="flex-1 bg-yume-background" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
       <View className="flex-grow px-5 pb-8 pt-4">
-        <ScreenHeader subtitle="Encontre sua próxima história." title="Explorar" />
+        <View className="mb-5">
+          <Text className="font-inter text-[22px] font-bold leading-[27px] text-yume-ink">
+            Encontre sua próxima
+          </Text>
+          <Text className="font-inter text-[22px] font-bold leading-[27px] text-yume-pink">
+            obsessão.
+          </Text>
+        </View>
         <View className="mb-[17px] flex-row items-center gap-2.5 rounded-[14px] border border-yume-line bg-white px-[14px]">
           <Feather color="#9896A0" name="search" size={19} />
           <TextInput
@@ -44,12 +55,12 @@ export default function Search() {
             </Pressable>
           )}
         </View>
-        <GenreChips genres={animeGenres} onSelect={setSelectedGenre} selected={selectedGenre} />
-        <View className="mb-[15px] mt-6 flex-row items-center justify-between">
-          <Text className="font-inter text-[18px] font-bold text-yume-ink">
-            {query || selectedGenre !== 'Todos' ? 'Resultados' : 'Todos os animes'}
-          </Text>
-          <Text className="font-inter text-[11px] text-yume-muted">{results.length} títulos</Text>
+        <MediaFilterChips filters={mediaFilters} onSelect={setSelectedFilter} selected={selectedFilter} />
+        <View className="mb-3 mt-6 flex-row items-end justify-between">
+            <Text className="font-inter text-[18px] font-bold text-yume-ink">Vale o play</Text>
+            <Text className="font-inter text-[8px] font-semibold tracking-[0.5px] text-yume-muted">
+              SELEÇÃO DA SEMANA
+            </Text>
         </View>
         {results.length ? (
           <View className="flex-row flex-wrap justify-between">
