@@ -1,21 +1,24 @@
-import Feather from '@react-native-vector-icons/feather';
-import { useRouter } from 'expo-router';
-import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { AnimeCard } from '@/components/anime/AnimeCard';
 import { ScreenHeader } from '@/components/anime/ScreenHeader';
 import { SectionTitle } from '@/components/anime/SectionTitle';
-import { animeCatalog, continueWatching, featuredAnime } from '@/data/anime';
 import { useWatchlist } from '@/context/WatchlistContext';
+import { useAuth } from '@/context/userContext';
+import { animeCatalog, continueWatching, featuredAnime } from '@/data/anime';
+import Feather from '@react-native-vector-icons/feather';
+import { useRouter } from 'expo-router';
+import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
 
 export default function Home() {
   const router = useRouter();
   const { savedIds, toggleSaved } = useWatchlist();
+  const {user, siginOut } = useAuth();
 
   return (
     <ScrollView className="flex-1 bg-yume-background" showsVerticalScrollIndicator={false}>
       <View className="flex-grow px-5 pb-8 pt-4">
         <ScreenHeader
           actionIcon="bell"
+          onActionOut={siginOut}
           onAction={() => Alert.alert('Notificações', 'Você está em dia com suas novidades.')}
           subtitle="Seu próximo universo."
           title="yume"

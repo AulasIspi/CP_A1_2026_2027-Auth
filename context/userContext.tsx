@@ -1,4 +1,4 @@
-import { create, read } from "@/db/crud";
+import { create, read, remove } from "@/db/crud";
 import User from "@/model/user";
 import { useRouter } from "expo-router";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
@@ -8,6 +8,7 @@ type AuthContextType = {
     user : User | null;
     login: (email: string, password: string)=>Promise<void | null>;
     register: (email: string, name: string, password: string)=>Promise<void | null>;
+    siginOut: ()=>Promise<void>
     loading: boolean
 }
 
@@ -26,7 +27,8 @@ function AuthProvider({ children }:{ children : ReactNode}){
             try {
                 const data = await read();
                 if(data != null){
-                    setUser(data)
+                    const dt = JSON.parse(data as any)
+                    setUser(dt)
                 }
                 if(!data){
                     router.replace("/")
@@ -45,26 +47,31 @@ function AuthProvider({ children }:{ children : ReactNode}){
 
         const savedDate = await read();
         if(!savedDate) throw new Error("User Not found!")
-            console.log(user?.email)
-       // if(savedDate.email != email || savedDate.password != password) throw new Error("Credentials invalid");
-        setUser(savedDate)
+          const dt = JSON.parse(savedDate as any)
+            if(dt.email != email || dt.password != password) throw new Error("Credentials invalid");
+        setUser(dt)
     }
 
         const singup = async (email: string, name: string, password: string)=>{
 
         if(!email || !password || !name) throw new Error("Data Empty");
 
-        const dataToSave : User = {
+         await create({
             id : Date.now.toString(),
             email,
             name,
             password
-        }
-        const savedDate = await create(dataToSave);
+        });
+    }
+
+    const siginOut = async()=>{
+        await remove();
+        setUser(null)
+        router.replace('/')
     }
 
     return (
-        <AuthContext.Provider value={{user, login : singin,register : singup, loading}}>
+        <AuthContext.Provider value={{siginOut, user, login : singin,register : singup, loading}}>
             {children}
         </AuthContext.Provider>
     )

@@ -8,6 +8,10 @@ async function create(value : User) {
   await SecureStore.setItemAsync(key, JSON.stringify(value));
 }
 
+async function remove(){
+  await SecureStore.deleteItemAsync(key);
+}
+
 async function read() : Promise<User | null> {
   let result = await SecureStore.getItemAsync(key);
   if (result) {
@@ -16,5 +20,5 @@ async function read() : Promise<User | null> {
   return null
 }
 
-export { create, read };
+export { create, read, remove };
 
