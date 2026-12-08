@@ -1,4 +1,4 @@
-import { create, read, remove } from "@/db/crud";
+import { create, read } from "@/db/crud";
 import User from "@/model/user";
 import { useRouter } from "expo-router";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
@@ -65,7 +65,7 @@ function AuthProvider({ children }:{ children : ReactNode}){
     }
 
     const siginOut = async()=>{
-        await remove();
+       // await remove();
         setUser(null)
         router.replace('/')
     }
