@@ -18,18 +18,22 @@ export default function Register(){
       <View style={loginStyles.iconBackground}>
         <Image source={bullhorn} />
         </View>
-      <Text style={loginStyles.title}>Register</Text>
-      <Text style={loginStyles.subtitle}>Please enter the code we just sent </Text>
-      <Text style={loginStyles.subtitle}>to email</Text>
+      <Text style={loginStyles.title}>Cadastro</Text>
+      <Text style={loginStyles.subtitle}>Crie sua conta de forma rápida e simples</Text>
+      <Text style={loginStyles.subtitle}>sem complicações</Text>
 
       <View style={loginStyles.form}>
         <View style={loginStyles.inputContainer}>
- <TextInput placeholder="username" style={loginStyles.input}/>
+ <TextInput  placeholder="Nome" style={loginStyles.input}/>
        <FontAwesome6 style={loginStyles.iconLeft} name="user" size={20} color={palete.secondary} />
           </View>
 
+   <View style={loginStyles.inputContainer}>
+ <TextInput keyboardType="email-address" placeholder="Email" style={loginStyles.input}/>
+       <FontAwesome6 style={loginStyles.iconLeft} name="envelope" size={20} color={palete.secondary} />
+          </View>
      <View style={loginStyles.inputContainer}>
- <TextInput secureTextEntry={secure} placeholder="password" style={loginStyles.input}/>
+ <TextInput secureTextEntry={secure} placeholder="Senha" style={loginStyles.input}/>
        <FontAwesome6 style={loginStyles.iconLeft} name="closed-captioning" size={20} color={palete.secondary} />
         {
           secure ?  <FontAwesome6 onPress={()=>setSecure(!secure)} style={loginStyles.iconRight} name="eye-slash" size={20} color={palete.secondary} />
@@ -37,27 +41,26 @@ export default function Register(){
         }
           </View>
       
-        <Text style={[loginStyles.subtitle,{ textAlign: 'right', width: '100%' }]}>Forget Password?</Text>
         <TouchableOpacity style={loginStyles.loginButton}>
-          <Text style={loginStyles.loginButtonText}>Sign In</Text>
+          <Text style={loginStyles.loginButtonText}>Cadastrar</Text>
         </TouchableOpacity>
       </View>
     <View style={loginStyles.footer}>
-      <Text style={loginStyles.loginSocialButtonText}>or</Text>
+      <Text style={loginStyles.loginSocialButtonText}>ou</Text>
        <TouchableOpacity style={loginStyles.socialButton}>
          <AntDesign  name="google" size={20} color={palete.google} />
-          <Text style={[loginStyles.loginSocialButtonText,{ color: palete.dark }]}>Sign In with Google</Text>
+          <Text style={[loginStyles.loginSocialButtonText,{ color: palete.dark }]}>Entrar com Google</Text>
         </TouchableOpacity>
          <TouchableOpacity style={loginStyles.socialButton}>
           <MaterialIcons name="facebook" size={20} color={palete.facebook} />
-          <Text style={loginStyles.loginSocialButtonText}>Sign In with Facebook</Text>
+          <Text style={loginStyles.loginSocialButtonText}>Entar com Facebook</Text>
         </TouchableOpacity>
 
         <View style={{display: 'flex', flexDirection: 'row', gap: 5, marginTop: 10}}>
-            <Text style={[loginStyles.loginSocialButtonText,{ color : '#B3B3B5'}]}>Don´t have  account?</Text>
+            <Text style={[loginStyles.loginSocialButtonText,{ color : '#B3B3B5'}]}>Já tens uma conta?</Text>
              
              <Link href="/" style={{display: 'flex', flexDirection: 'row', gap: 5, alignItems: 'center'}}>
-               <Text style={[loginStyles.loginSocialButtonText,{ fontWeight: 'bold'}]}>Sign Up</Text>
+               <Text style={[loginStyles.loginSocialButtonText,{ fontWeight: 'bold', textDecorationLine:'underline'}]}>Entrar</Text>
     
              </Link>
                  </View>

@@ -29,6 +29,7 @@ export const loginStyles = StyleSheet.create({
         fontSize: 16,
         color: palete.secondary,
         fontWeight: 'regular',
+        textAlign:'center'
     },
     form :{
         display: 'flex',
