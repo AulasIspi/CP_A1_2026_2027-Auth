@@ -1,4 +1,5 @@
 import { palete } from "@/constants/colors";
+import { useAuth } from "@/context/userContext";
 import { loginStyles } from "@/styles/loginStyles";
 import { AntDesign } from '@react-native-vector-icons/ant-design';
 import { FontAwesome6 } from '@react-native-vector-icons/fontawesome6';
@@ -9,8 +10,22 @@ import { Image, ScrollView, Text, TextInput, TouchableOpacity, View } from "reac
 const bullhorn = require('../../assets/images/bullhorn.png');
 
 export default function Login(){
+
+   const router = useRouter();
    const [secure, setSecure] = useState<boolean>(true);
-     const router = useRouter();
+   const [email, setEmail] = useState<string>('')
+   const [password, setPassword] = useState<string>('')
+   const { loading, login } = useAuth();
+
+   const singin = async()=>{
+      try {
+        await login(email,password)
+        router.replace("/home")
+      } catch (error) {
+        alert(error)
+      }
+   }
+    
   return (
     <ScrollView showsVerticalScrollIndicator={false} style={{flex: 1, paddingTop: 50,  backgroundColor: palete.background}}>
     <View style={loginStyles.container}>
@@ -23,12 +38,12 @@ export default function Login(){
 
       <View style={loginStyles.form}>
         <View style={loginStyles.inputContainer}>
- <TextInput placeholder="Nome" style={loginStyles.input}/>
+ <TextInput onChangeText={setEmail} placeholder="Nome" style={loginStyles.input}/>
        <FontAwesome6 style={loginStyles.iconLeft} name="user" size={20} color={palete.secondary} />
           </View>
 
      <View style={loginStyles.inputContainer}>
- <TextInput secureTextEntry={secure} placeholder="Senha" style={loginStyles.input}/>
+ <TextInput onChangeText={setPassword} secureTextEntry={secure} placeholder="Senha" style={loginStyles.input}/>
        <FontAwesome6 style={loginStyles.iconLeft} name="closed-captioning" size={20} color={palete.secondary} />
         {
           secure ?  <FontAwesome6 onPress={()=>setSecure(!secure)} style={loginStyles.iconRight} name="eye-slash" size={20} color={palete.secondary} />
@@ -39,7 +54,7 @@ export default function Login(){
         <Text style={[loginStyles.subtitle,{ textAlign: 'right', width: '100%' }]}>Esqueceu senha?</Text>
        
       
-        <TouchableOpacity onPress={()=>router.replace('/home')} style={loginStyles.loginButton}>
+        <TouchableOpacity onPress={singin} style={loginStyles.loginButton}>
           <Text style={loginStyles.loginButtonText}>Entrar</Text>
         </TouchableOpacity>
 

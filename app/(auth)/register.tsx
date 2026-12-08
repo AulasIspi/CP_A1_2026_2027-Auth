@@ -1,15 +1,31 @@
 import { palete } from "@/constants/colors";
+import { useAuth } from "@/context/userContext";
 import { loginStyles } from "@/styles/loginStyles";
 import { AntDesign } from '@react-native-vector-icons/ant-design';
 import { FontAwesome6 } from '@react-native-vector-icons/fontawesome6';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { useState } from "react";
 import { Image, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 const bullhorn = require('../../assets/images/bullhorn.png');
 
 export default function Register(){
+
+  const router = useRouter(); 
    const [secure, setSecure] = useState<boolean>(true);
+      const [email, setEmail] = useState<string>('')
+   const [password, setPassword] = useState<string>('')
+   const [name, setName] = useState<string>('')
+   const { loading, register } = useAuth();
+
+   const singup = async()=>{
+      try {
+        await register(email,name,password)
+        router.replace("/")
+      } catch (error) {
+        alert(error)
+      }
+   }
 
 
   return (
@@ -24,16 +40,16 @@ export default function Register(){
 
       <View style={loginStyles.form}>
         <View style={loginStyles.inputContainer}>
- <TextInput  placeholder="Nome" style={loginStyles.input}/>
+ <TextInput  onChangeText={setName} placeholder="Nome" style={loginStyles.input}/>
        <FontAwesome6 style={loginStyles.iconLeft} name="user" size={20} color={palete.secondary} />
           </View>
 
    <View style={loginStyles.inputContainer}>
- <TextInput keyboardType="email-address" placeholder="Email" style={loginStyles.input}/>
+ <TextInput onChangeText={setEmail} keyboardType="email-address" placeholder="Email" style={loginStyles.input}/>
        <FontAwesome6 style={loginStyles.iconLeft} name="envelope" size={20} color={palete.secondary} />
           </View>
      <View style={loginStyles.inputContainer}>
- <TextInput secureTextEntry={secure} placeholder="Senha" style={loginStyles.input}/>
+ <TextInput onChangeText={setPassword} secureTextEntry={secure} placeholder="Senha" style={loginStyles.input}/>
        <FontAwesome6 style={loginStyles.iconLeft} name="closed-captioning" size={20} color={palete.secondary} />
         {
           secure ?  <FontAwesome6 onPress={()=>setSecure(!secure)} style={loginStyles.iconRight} name="eye-slash" size={20} color={palete.secondary} />
@@ -41,7 +57,7 @@ export default function Register(){
         }
           </View>
       
-        <TouchableOpacity style={loginStyles.loginButton}>
+        <TouchableOpacity onPress={singup} style={loginStyles.loginButton}>
           <Text style={loginStyles.loginButtonText}>Cadastrar</Text>
         </TouchableOpacity>
       </View>

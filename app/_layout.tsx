@@ -1,3 +1,4 @@
+import { AuthProvider } from '@/context/userContext';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -44,7 +45,8 @@ function RootLayoutNav() {
   return (
     <SafeAreaView style={{flex: 1, backgroundColor: '#F3F3F7'}}>
       <StatusBar barStyle='dark-content' />
-     <Stack
+      <AuthProvider>
+   <Stack
        screenOptions={{
         headerShown: false
        }}
@@ -52,6 +54,9 @@ function RootLayoutNav() {
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />
          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           </Stack>
+
+      </AuthProvider>
+  
           </SafeAreaView>
   );
 }

@@ -1,10 +1,21 @@
 import { palete } from "@/constants/colors";
+import { useAuth } from "@/context/userContext";
 import { WatchlistProvider } from "@/context/WatchlistContext";
 import Feather from "@react-native-vector-icons/feather";
-import { Tabs } from "expo-router";
+import { Tabs, useRouter } from "expo-router";
+import { useEffect } from "react";
 import { View } from "react-native";
 
 export default function TabsLayout() {
+
+   const {user,loading} = useAuth();
+   const router = useRouter();
+
+   useEffect(()=>{
+    if(!user) router.replace('/')
+   },[loading]);
+
+
   return (
     <WatchlistProvider>
       <Tabs
